@@ -135,6 +135,10 @@ credencial colada>.
    passo em que a regra da tarefa não é alcançada (o gatilho sai num estado e a regra trata em
    outro), o termo que classifica a entrada e não tem definição na spec, e o cenário sem as
    entradas literais.
+   Dois percursos que a leitura por tarefa não mostra: (a) DECISÃO NOVA × TRABALHO NA FILA: a pessoa
+   autoriza, o executor cai no meio, ela decide o contrário; diga qual decisão vale e onde o plano
+   faz a velha perder; (b) RESPOSTA CURTA: em conversa, aponte qual pergunta guardada o "sim"
+   responde e o que a invalida. "Mensagem posterior" não prova consentimento.
 9. INTERFACE. Aprovação de protótipo adiada para a execução bloqueia. Havendo aprovação,
    abra o original e o guia visual do projeto. Refaça o percurso do §8.3 aos IDs de cada
    `Pronto quando`. Verifique controles reais por plataforma, primeiro toque e transições.
