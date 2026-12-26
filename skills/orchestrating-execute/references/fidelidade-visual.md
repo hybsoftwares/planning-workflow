@@ -2,6 +2,10 @@
 
 ## Decisão antes do despacho
 
+**Régua do projeto primeiro.** Se o guia visual ou o perfil de planejamento do projeto define quem
+confere, em que temas, tamanhos e momentos, siga só ela e não abra esta rodada. Declare assim mesmo
+a linha abaixo, citando a régua. Somar as duas repete a mesma prova e atrasa sem achar defeito novo.
+
 Somente com alteração de interface. Escreva no plano, ou no mapa no caminho direto, uma linha
 literal como `Fidelidade visual: independente | transições coordenadas entre cenas`.
 Use `simples` para ajustes localizados, mesmo repetidos, e tela simples. O coordenador mantém
