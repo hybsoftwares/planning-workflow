@@ -10,9 +10,9 @@
 | Spec fechada com vários donos, contrato entre tarefas, ou mudança estrutural, segurança, dinheiro, isolamento ou dado irreversível | `power-plans` |
 | Plano pronto **e pedido explícito do usuário para executar** | `orchestrating-execute` |
 
-Protótipo, investigação e pergunta ("dá pra…?", "como funciona…?") não abrem spec nem plano: responda ou construa o protótipo. Pergunta sobre algo quebrado ("por que não disparou?") é bug.
+Protótipo, investigação e pergunta ("dá pra…?", "como funciona…?") não abrem spec nem plano. Pergunta sobre algo quebrado ("por que não disparou?") é bug.
 
-**Interface, inclusive no caminho direto.** Antes de desenhar, planejar, revisar ou implementar, abra o guia de design do projeto e siga seus links. O protótipo aprovado define o resultado. Só a técnica pode mudar sem nova decisão. Aceite exige pares do mesmo estado lado a lado e movimento quadro a quadro. Interface grande, movimento complexo ou pedido explícito exige o Verificador de Fidelidade Visual de `orchestrating-execute` uma vez ao final. Ajuste simples fica com o coordenador. Régua de conferência visual do próprio projeto substitui esta, nunca se soma.
+**Interface, inclusive no caminho direto.** Antes de desenhar, planejar, revisar ou implementar, siga os links do guia de design do projeto. Protótipo de interface parte da tela real e do último aprovado, e cada ação principal tem movimento desenhado (e vibração, se houver). Sem isso não é entregue nem serve de base para spec ou plano. O aprovado define o resultado; só a técnica muda. Aceite exige pares e movimento quadro a quadro. Interface grande, movimento complexo ou pedido explícito pede o Verificador de Fidelidade Visual (`orchestrating-execute`) ao final. Ajuste simples fica com o coordenador. Régua de conferência visual do projeto substitui esta, nunca se soma.
 
 **O caminho leve corta documento, nunca pergunta.** Decisão de produto (muda o que o usuário vê, o dado gravado ou o custo) é do usuário; decisão técnica você toma e avisa, mantendo os portões do projeto. Antes do caminho leve, conte as decisões de produto ocultas (dado existente, quem mais usa, erro). Nenhuma: faça. Poucas e independentes: pergunte todas numa mensagem com recomendação e siga direto. Muitas ou em cadeia: `spec-interview`. Capacidade nova com custo, limite ou falha próprios é sempre escopo aberto, mesmo em pedido de uma linha ("adiciona login").
 
@@ -21,4 +21,4 @@ Protótipo, investigação e pergunta ("dá pra…?", "como funciona…?") não 
 - **Inflando se:** o documento é maior que a mudança; o usuário já fechou o pedido e você abre entrevista; o plano teria uma tarefa só.
 - **Encolhendo se:** vai decidir sozinho o que o usuário vê; não sabe o que fica fora; mexe em dado irreversível sem portão; dois agentes vão trabalhar juntos.
 
-Nada disso vale quando o usuário mandou usar ou pular uma skill, ou quando você é um subagente executando uma tarefa já delimitada.
+Nada disso vale se o usuário mandou usar ou pular uma skill, ou se você é subagente de tarefa delimitada.

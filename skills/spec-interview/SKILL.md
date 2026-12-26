@@ -35,7 +35,7 @@ Segundo portão: **nada se escreve, nem spec nem código, enquanto houver decis�
 
 | Caminho | O que é | O que produz |
 | --- | --- | --- |
-| **Sonda** | Viabilidade ou protótipo ("dá pra…", "faz um protótipo de…"). | Resposta ou protótipo descartável. Diga em 2–3 frases o que vai testar e reporte como recomendação. |
+| **Sonda** | Viabilidade ("dá pra…"). | Resposta ou prova descartável. Protótipo de interface não é sonda: segue o item 5. Diga em 2–3 frases o que vai testar e reporte como recomendação. |
 | **Direta** | Mudança em código existente neste repositório, sem decisão de produto aberta: você lista arquivos e prova antes de começar. | Nada desta skill. Diga em 3–5 linhas o que vai fazer e como prova, e faça. |
 | **Limitada** | Obra pequena com decisão de produto aberta: um agente numa sessão, desfaz com revert. | As rodadas necessárias, design curto no chat dizendo o assumido e implementação pelos portões do projeto. Sem arquivo de spec nem plano. |
 | **Arquitetural** | Projeto ou subsistema novo, capacidade nova com fluxo próprio, vários donos/contratos ou dado irreversível. | Processo inteiro: contexto, rodadas até esvaziar a fronteira, varredura de cobertura, spec, auto-revisão, conferência do construtor e `power-plans` direto. |
@@ -48,7 +48,7 @@ Segundo portão: **nada se escreve, nem spec nem código, enquanto houver decis�
 2. **Pesquisa é de subagente; a sua janela é da entrevista.** Explorar código, docs, histórico e web vai para subagentes de contexto limpo em paralelo, cada um com pergunta estreita e retorno com `arquivo:linha`. Você lê direto só as regras acima e a linha que sustenta uma decisão (resumo de subagente é pista). Sem subagente no harness, leia só o necessário.
 3. **Fato é trabalho seu, decisão é do usuário.** Nunca pergunte ao usuário o que você pode medir no código ou no banco. Não bloqueie a rodada inteira por uma busca: pergunte agora o que já está pronto.
 4. **Fato externo é sonda, não premissa.** Comportamento de API externa ou modelo de que o desenho depende mede-se com chamada real agora ou como passo inicial do plano.
-5. **Interface (§8.3).** Antes de desenhar, abra o guia de design do projeto e as regras vinculadas. Siga as três condições de `references/coverage-scan.md`. Tela nova, mudança visual relevante ou exigência do projeto pede protótipo criado, validado e aprovado aqui (`spec-lint.py` reprova `prototipo-adiado`). O aprovado fixa o resultado visível e interativo. Entregue o original versionado com o mapa de estados, medidas, controles reais por plataforma e movimentos de `references/spec-template.md`. Distinga reprodução fiel, representação nativa e adaptação aprovada. Pergunte só o que faltar ou conflitar.
+5. **Interface (§8.3).** Antes de desenhar, abra o guia de design do projeto e as regras vinculadas. Siga as três condições de `references/coverage-scan.md`. Tela nova, mudança visual relevante ou exigência do projeto pede protótipo criado, validado e aprovado aqui (`spec-lint.py` reprova `prototipo-adiado`). Protótipo de interface parte da tela real e do último aprovado e tem movimento de cada ação principal; sem isso não serve de base para spec. O aprovado fixa o resultado visível e interativo. Entregue o original versionado com o mapa de estados, medidas, controles reais por plataforma e movimentos de `references/spec-template.md`. Distinga reprodução fiel, representação nativa e adaptação aprovada. Pergunte só o que faltar ou conflitar.
 
 ### Questione o caminho antes de abrir a árvore
 
