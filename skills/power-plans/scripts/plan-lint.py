@@ -1738,12 +1738,13 @@ def _bloqueadores(doc):
 
 
 def check_parecer(plano, doc, pastas, rel):
-    """Houve revisão externa: sem o parecer inteiro em pasta persistente, ninguém audita a triagem."""
+    """Houve revisão externa: sem o parecer inteiro em pasta persistente, ninguém audita a triagem.
+    Devolve os pareceres achados, para quem lê o histórico."""
     dados = doc.get("plano") if isinstance(doc, dict) else None
     revisor = dados.get("revisao_externa") if isinstance(dados, dict) else None
     if str(revisor).strip().lower() in ("none", "", "nd", "nao_solicitada"):
-        return
-    citada = 0
+        return []
+    citada, guardados = 0, []
     for n, ln in plano.prosa():
         if not re.search(r"revis[aã]o\s+externa|\bparecer", ln, re.IGNORECASE):
             continue
@@ -1753,9 +1754,11 @@ def check_parecer(plano, doc, pastas, rel):
             for cand in (os.path.join(p, alvo) for p in pastas):  # caminho absoluto ignora a pasta
                 if (re.search(r"\.(?:md|txt|html)$", cand) and os.path.isfile(cand)
                         and not re.search(r"^/(?:var/)?tmp/|/(?:cc-tmp|scratchpad)/", cand)):
-                    return
-    rel.add("parecer-sem-copia", citada,
-            "revisão externa sem o parecer inteiro em pasta persistente: guarde e cite o caminho no §0.1")
+                    guardados.append(cand)
+    if not guardados:
+        rel.add("parecer-sem-copia", citada,
+                "revisão externa sem o parecer inteiro em pasta persistente: guarde e cite o caminho no §0.1")
+    return list(dict.fromkeys(guardados))
 
 
 def ler_registro_ciclo(texto):
