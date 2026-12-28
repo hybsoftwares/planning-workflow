@@ -43,8 +43,8 @@ frontmatter de `.claude/plan-profile.md` (se existir) e executa automaticamente 
 do projeto. Confere, entre outras coisas: **checkout atrás da branch remota (`checkout-atrasado`, acusando inclusive `.claude/plan-profile.md` ausente localmente)**; requisito da spec que nenhuma tarefa cita; caminho de
 arquivo que não existe; `arquivo:linha` além do fim do arquivo; `[SUPOSTO:]` sustentando uma tarefa
 sem "PARE"; tarefa sem `Pronto quando` ou sem `Cobre`; célula vazia em tabela obrigatória; arquivo
-com dois donos; tarefa, arquivo `NOVO` ou portão do grafo criando ou aprovando protótipo na execução (`prototipo-no-plano`); esquema YAML e enums canônicos do `## Registro do ciclo`; script citado nos passos
-do coordenador que não existe. Com `--retired termo1,termo2` conta o que uma correção aposentou e
+com dois donos; tarefa, arquivo `NOVO` ou portão do grafo criando ou aprovando protótipo na execução (`prototipo-no-plano`); esquema YAML e enums canônicos do `## Registro do ciclo`, com um destino por
+bloqueador e o parecer externo guardado; script citado nos passos do coordenador que não existe. Com `--retired termo1,termo2` conta o que uma correção aposentou e
 devia ter sumido do plano; com `--check-dirty` cruza `git status` do checkout contra a matriz de
 ownership; `--allow-behind` dispensa a trava de base atrasada só em auditoria histórica deliberada.
 
@@ -211,7 +211,8 @@ coordenador roda uma checagem curta somente leitura no banco/ambiente vivo cobri
 
 ## 3. Depois do pré-voo
 
-- **Confira cada achado antes de aceitar**, como faria com um revisor externo, e corrija no lugar:
+- **Confira cada achado antes de aceitar**, como faria com um revisor externo (o verificador
+  aponta, você decide: `external-review.md`, *Quem decide o quê*), e corrija no lugar:
   a correção substitui o texto contradito, nunca é anexada embaixo dele.
 - Rode o `plan-lint.py` de novo depois das correções.
 - Anote no `## Registro do ciclo` do plano: `prevoo_lint_erros` (da primeira rodada) e

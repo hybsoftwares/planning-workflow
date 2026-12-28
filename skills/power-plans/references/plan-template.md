@@ -35,9 +35,15 @@ coisa e não fecha a linha.
 
 **Pré-voo:** lint <n erros na primeira rodada> · verificador <n achados confirmados> (`pre-voo.md`).
 
-**Revisão externa:** <quem revisou, quando, caminho do relatório> · <N bloqueadores: n documentais, n decisão do usuário, n redesenho; N aceitos>
-· <o que foi recusado e por quê>. Se o usuário não pediu revisão, escreva "não solicitada". O
-campo é registro, não pendência: revisão da spec ou do plano não é tarefa do grafo (§2).
+**Revisão externa:** <quem revisou, quando, caminho do parecer inteiro em pasta persistente> · <N bloqueadores: n documentais, n decisão do usuário, n redesenho, n rebaixados, n recusados>.
+Se o usuário não pediu revisão, escreva "não solicitada". O campo é registro, não pendência:
+revisão da spec ou do plano não é tarefa do grafo (§2).
+
+O que não entrou inteiro (corte a tabela se não houve revisão):
+
+| Item do parecer | Destino | Por quê, com a prova de quem coordena |
+|---|---|---|
+| <B3> | <recusado, ajuste menor, risco aceito ou em parte> | <contagem, linha ou decisão que sustenta> |
 
 ## 1. Níveis de complexidade
 

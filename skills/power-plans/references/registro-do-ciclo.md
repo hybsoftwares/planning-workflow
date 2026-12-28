@@ -29,7 +29,7 @@ registro_do_ciclo:
     prevoo_lint_erros: 0
     prevoo_verificador_achados: 0
     revisao_externa: nao_solicitada    # ou o modelo que revisou
-    bloqueadores: {total: 0, documental: 0, decisao: 0, redesenho: 0, recusados: 0}
+    bloqueadores: {total: 0, documental: 0, decisao: 0, redesenho: 0, rebaixados: 0, recusados: 0}
   execucao:
     inicio: nd               # AAAA-MM-DD
     entregue: nd             # AAAA-MM-DD só ao comprovar a entrega definida no plano
@@ -38,10 +38,6 @@ registro_do_ciclo:
     gate: {veredito: sem_gate, achados: 0}     # passa | bloqueia | sem_gate
     tela_comparada_com_referencia: nao_se_aplica   # sim | nao | nao_se_aplica
     sonda_externa: nao_se_aplica               # antes_do_codigo | adiada | nao_se_aplica
-    tokens: {total: nd, saida: nd}
-  depois_de_entregue:
-    rodadas_do_usuario: 0
-    commits_de_correcao: 0
 ```
 
 ## Quem preenche o quê, e quando
@@ -51,7 +47,6 @@ registro_do_ciclo:
 | `plugin`, `escala`, `tem_tela`, `spec`, `plano` (menos a revisão) | `power-plans` | ao terminar o pré-voo |
 | `plano.revisao_externa` e `plano.bloqueadores` | `power-plans` | ao fechar a triagem da revisão |
 | `execucao` | `orchestrating-execute` | no fecho, antes do commit |
-| `depois_de_entregue` | quem atender a rodada | a cada correção que o usuário pedir depois da entrega |
 
 ## Regras
 
@@ -65,16 +60,17 @@ registro_do_ciclo:
 - **PR aberto é revisão em curso.** Mantenha `entregue: nd` até a entrega prevista se confirmar.
   Registre o link na evidência do ciclo. Integração e disponibilização podem ter datas diferentes.
 - Em `gate.achados`, copie a quantidade de relatos do parecer original, antes da triagem. Registre
-  o veredito inicial mesmo depois de corrigir. Contagens são inteiros não negativos ou `nd`.
-  Em `tokens`, só use medição atribuível ao ciclo, sem somar duas vezes o mesmo consumo.
+  o veredito inicial mesmo depois de corrigir (`bloqueia_corrigido` vale como `bloqueia`).
+  Contagens são inteiros não negativos ou `nd`.
 - **Conte no momento do fato.** Emenda de contrato e escalação se contam quando acontecem, no
   documento do ciclo; o fecho só copia o total. Reconstituir de memória no fim subconta.
 - `conferencia` conta o que o leitor de contexto limpo perguntou sobre a spec pronta, e quantas
   dessas perguntas eram de produto e voltaram ao usuário.
-- `decisoes_assumidas` conta as marcadas "assumida por mim" na spec. `bloqueadores.recusados`
-  conta os que a triagem refutou com prova.
+- `decisoes_assumidas` conta as marcadas "assumida por mim" na spec.
+- **Cada bloqueador tem um destino só, e o lint confere a soma.** `total` são os distintos do parecer
+  (mesma causa e mesma correção contam um), antes da triagem. `documental`, `decisao` e `redesenho`:
+  os que entraram, pelo custo. `rebaixados`: verdadeiros que viraram ajuste menor ou risco.
+  `recusados`: refutados com prova.
 - `escalacoes.que_o_plano_respondia`: a pergunta do worker cuja resposta devia estar no plano.
-- `rodadas_do_usuario`: cada vez que o usuário, depois de receber a entrega, pede ajuste no que
-  foi entregue. Escopo novo pedido depois conta, e vale anotar ao lado.
 - O `plugin` costuma estar no caminho de onde a skill foi carregada; se não der para saber, `nd`.
 - Não transforme o registro em relatório: o que não cabe numa chave vai para o documento do ciclo.

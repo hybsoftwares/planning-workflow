@@ -107,7 +107,7 @@ Conferência mecânica e de olhos novos, nesta ordem (`references/pre-voo.md`):
 
 1. **`scripts/plan-lint.py <plano> --spec <spec>`** (lê `.claude/plan-profile.md` e executa o validador do projeto). Erro se conserta, não se explica. Mínima com arquivo para aqui.
 2. **Verificador de contexto limpo + banco vivo** (parcial e completa; um por trilha em multi-trilha): segue o brief completo de `references/pre-voo.md` (**todos os bloqueantes sem truncar**: conteúdo literal reutilizado, contratos/pré-lock/CAS/orçamento, chave desligada, janela de rollout/fecho/hashes vigiados, provas sem skip e schema em verificadores/crons). Se o verificador rodar sem acesso ao banco/ambiente vivo, o coordenador executa a conferência direta §2.5 antes de fechar o pré-voo.
-3. **Corrija no lugar** (substitua o texto contradito, nunca anexe embaixo), re-rode o lint e registre os números no `## Registro do ciclo`.
+3. **Confira cada achado você mesmo e corrija no lugar** o que entra (substitua o texto contradito, nunca anexe embaixo), re-rode o lint e registre os números no `## Registro do ciclo`.
 4. Feche pela lista de julgamento de `references/auto-revisao.md`.
 
 ## 8. Pare e pergunte: revisão externa ou commit e push
@@ -117,7 +117,7 @@ Conferência mecânica e de olhos novos, nesta ordem (`references/pre-voo.md`):
   - **Mínima e parcial:** recomende **commit e push**; revisão externa só se pedida.
 - Usuário já nomeou modelo → rode sem perguntar. O modelo decide o mecanismo (subagente do harness ou orquestração com terminal visível; nunca headless nem troca silenciosa).
 - **Nunca feche, commite ou publique o plano com decisão de produto em aberto.** Se surgir ou voltar na revisão, pergunte no chat com sua recomendação e aguarde resposta explícita. Incorpore a decisão na spec e no plano e valide ambos antes de fechar.
-- **Revisão externa roda UMA vez** (nova rodada só com autorização explícita). Confira cada bloqueador, reescreva no lugar o aceito e registre contagens por custo. Com as decisões fechadas, commite e dê push sem novo aval com a estimativa final. Bloqueador de redesenho resolve-se neste ciclo, nunca virando parte adiada. Nenhum worker sobe daqui (`orchestrating-execute` exige pedido explícito).
+- **Revisão externa roda UMA vez** (nova rodada só com autorização explícita). **Você é o engenheiro-chefe: o revisor aponta, você decide** (`references/external-review.md`). Confira cada bloqueador no código, rebaixe a ajuste ou risco o que não tem consequência, recuse o falso com prova, reescreva no lugar o aceito e registre contagens por custo. Com as decisões fechadas, commite e dê push sem novo aval com a estimativa final, os riscos aceitos e o que ficou de fora, com o motivo. Bloqueador de redesenho resolve-se neste ciclo, nunca virando parte adiada. Nenhum worker sobe daqui (`orchestrating-execute` exige pedido explícito).
 
 ## Documentação viva
 

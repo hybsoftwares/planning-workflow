@@ -167,10 +167,8 @@ sozinho: releia a referência da fase em que você está antes de continuar.
   registro; dizer o que ficou de fora.
 - **Preencha a parte de execução do `## Registro do ciclo` do plano** (o bloco e as regras estão
   nas referências da skill `power-plans`, arquivo `registro-do-ciclo.md`): emendas de contrato, escalações, veredito e achados do gate,
-  comparação de tela, sonda externa e tokens medidos. Desconhecido é `nd`. Abrir PR mantém
+  comparação de tela e sonda externa. Desconhecido é `nd`. Abrir PR mantém
   `entregue: nd` até comprovar a entrega prevista.
-- Depois de entregue, quem atender uma rodada de correção pedida pelo usuário soma em
-  `depois_de_entregue` no mesmo bloco.
 - Uma linha por skill do ciclo: o que entra em qual arquivo, ou "nada entra, porque X".
 
 ## Documentação viva

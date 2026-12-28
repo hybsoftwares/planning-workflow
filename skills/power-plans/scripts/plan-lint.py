@@ -51,6 +51,7 @@ SEVERIDADE = {
     "afirmacao-sem-contagem": ERRO,
     "tracado-sem-arquivo": AVISO,
     "registro-invalido": ERRO,
+    "parecer-sem-copia": AVISO,
     "excecao-sem-decisao": ERRO,
     "revisao-no-grafo": ERRO,
     "frase-aprovacao-gate": ERRO,
@@ -160,7 +161,8 @@ REGISTRO_RAIZ_PERMITIDAS = {
     "plugin", "plugin_versao", "escala", "tem_tela",
     "spec", "plano", "execucao", "depois_de_entregue",
 }
-REGISTRO_RAIZ_OBRIGATORIAS = ("escala", "spec", "plano", "execucao", "depois_de_entregue")
+REGISTRO_RAIZ_OBRIGATORIAS = ("escala", "spec", "plano", "execucao")
+DESTINOS_DO_BLOQUEADOR = ("documental", "decisao", "redesenho", "rebaixados", "recusados")
 REGISTRO_ENUMS = {
     "escala": {"minima", "parcial", "completa", "nd"},
     "tem_tela": {"sim", "nao", "nd"},
@@ -1729,6 +1731,33 @@ def _num_ou_nd(val):
     return type(val) is int and val >= 0
 
 
+def _bloqueadores(doc):
+    plano = doc.get("plano") if isinstance(doc, dict) else None
+    bloq = plano.get("bloqueadores") if isinstance(plano, dict) else None
+    return bloq if isinstance(bloq, dict) else {}
+
+
+def check_parecer(plano, doc, pastas, rel):
+    """Houve revisão externa: sem o parecer inteiro em pasta persistente, ninguém audita a triagem."""
+    dados = doc.get("plano") if isinstance(doc, dict) else None
+    revisor = dados.get("revisao_externa") if isinstance(dados, dict) else None
+    if str(revisor).strip().lower() in ("none", "", "nd", "nao_solicitada"):
+        return
+    citada = 0
+    for n, ln in plano.prosa():
+        if not re.search(r"revis[aã]o\s+externa|\bparecer", ln, re.IGNORECASE):
+            continue
+        citada = citada or n
+        for achado in re.findall(r"`([^`]+)`|\]\(([^)]+)\)|((?:~|\.{0,2}/)[^\s`|()<>]+)", ln):
+            alvo = os.path.expanduser("".join(achado))
+            for cand in (os.path.join(p, alvo) for p in pastas):  # caminho absoluto ignora a pasta
+                if (re.search(r"\.(?:md|txt|html)$", cand) and os.path.isfile(cand)
+                        and not re.search(r"^/(?:var/)?tmp/|/(?:cc-tmp|scratchpad)/", cand)):
+                    return
+    rel.add("parecer-sem-copia", citada,
+            "revisão externa sem o parecer inteiro em pasta persistente: guarde e cite o caminho no §0.1")
+
+
 def ler_registro_ciclo(texto):
     """Para leitores do histórico. Retorna (mapa, problemas) sem exigir registro em planos antigos."""
     rel = Relatorio()
@@ -1825,6 +1854,8 @@ def check_registro_ciclo(plano, rel, *, exigir=True):
                 alvo = sub.get(p1) if isinstance(sub.get(p1), dict) else None
                 if alvo is not None and p2 in alvo:
                     val = str(alvo[p2]).lower() if alvo[p2] is not None else ""
+                    if ek == "gate.veredito":  # `bloqueia_corrigido`: vale o veredito inicial
+                        val = re.sub(r"^(passa|bloqueia)_.+$", r"\1", val)
                     if val not in permitidos:
                         rel.add("registro-invalido", bloco["n"],
                                 f"'{nome}.{ek}' inválido: '{alvo[p2]}' (permitidos: {', '.join(sorted(permitidos))})")
@@ -1856,8 +1887,15 @@ def check_registro_ciclo(plano, rel, *, exigir=True):
     _checa_mapa(
         "plano",
         campos_num=("linhas", "tarefas", "prevoo_lint_erros", "prevoo_verificador_achados"),
-        submapas_num={"bloqueadores": ("total", "documental", "decisao", "redesenho", "recusados")},
+        submapas_num={"bloqueadores": ("total", *DESTINOS_DO_BLOQUEADOR)},
     )
+    bloq = _bloqueadores(doc)
+    # Registro anterior à chave `rebaixados` não tinha a soma conferida.
+    if "rebaixados" in bloq and all(type(bloq.get(k)) is int for k in ("total", *DESTINOS_DO_BLOQUEADOR)):
+        soma = sum(bloq[k] for k in DESTINOS_DO_BLOQUEADOR)
+        if soma != bloq["total"]:
+            rel.add("registro-invalido", bloco["n"],
+                    f"bloqueadores: total {bloq['total']} difere da soma dos destinos ({soma}); cada um tem um destino só")
     _checa_mapa(
         "execucao",
         campos_num=("emendas_de_contrato",),
@@ -2291,7 +2329,7 @@ def lint(caminho, spec_arg, raiz, termos, *, check_dirty_flag=False, no_project_
     check_s0_e_modelos(plano, rel)
     check_frase_aprovacao_gate(plano, rel)
     check_prototipo_no_plano(plano, own_info, rel)
-    check_registro_ciclo(plano, rel)
+    check_parecer(plano, check_registro_ciclo(plano, rel), (raiz, caminho.parent), rel)
     check_comandos(plano, repo, own_info["planejados"], rel, ignore_paths=ignore_paths)
     check_placeholders(plano, rel)
     check_termos(plano, termos_todos, rel)

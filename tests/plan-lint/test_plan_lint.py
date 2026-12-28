@@ -121,6 +121,31 @@ class Unitarios(unittest.TestCase):
             self.assertTrue(rel.achados)
             self.assertEqual(PL.ler_registro_ciclo(src)[1], [a["mensagem"] for a in rel.achados])
 
+    def test_cada_bloqueador_tem_um_destino_e_a_soma_fecha(self):
+        zero = "bloqueadores: {total: 0, documental: 0, decisao: 0, redesenho: 0, recusados: 0}"
+
+        def erros(novo):
+            return PL.ler_registro_ciclo(sub(REGISTRO_VALIDO, zero, "bloqueadores: " + novo))[1]
+
+        self.assertEqual(erros("{total: 9, documental: 2, decisao: 1, redesenho: 3, rebaixados: 2, recusados: 1}"), [])
+        ruim = erros("{total: 9, documental: 2, decisao: 1, redesenho: 3, rebaixados: 0, recusados: 1}")
+        self.assertTrue(any("soma" in e for e in ruim), ruim)
+        self.assertTrue(erros("{total: 1, documental: 0, decisao: 0, redesenho: 0, rebaixados: varios, recusados: 1}"))
+        # Registro anterior à chave `rebaixados` segue válido, mesmo com soma que não fecha.
+        self.assertEqual(erros("{total: 9, documental: 2, decisao: 1, redesenho: 3, recusados: 1}"), [])
+
+    def test_registro_enxuto_e_o_bloco_da_referencia_sao_validos(self):
+        enxuto = sub(REGISTRO_VALIDO, "    tokens: {total: nd, saida: nd}\n  depois_de_entregue:\n"
+                     "    rodadas_do_usuario: 0\n    commits_de_correcao: 0\n", "")
+        self.assertEqual(PL.ler_registro_ciclo(enxuto)[1], [])
+        for ok in ("bloqueia_corrigido", "BLOQUEIA_triado_e_corrigido", "passa_apos_correcoes"):
+            self.assertEqual(PL.ler_registro_ciclo(sub(enxuto, "veredito: sem_gate", "veredito: " + ok))[1], [], ok)
+        for ruim in ("corrigido", "sem_gate_ainda"):
+            self.assertTrue(PL.ler_registro_ciclo(sub(enxuto, "veredito: sem_gate", "veredito: " + ruim))[1], ruim)
+        ref = (AQUI.parents[1] / "skills/power-plans/references/registro-do-ciclo.md").read_text(encoding="utf-8")
+        bloco = re.search(r"```yaml\n.*?```", ref, re.S).group(0)
+        self.assertEqual(PL.ler_registro_ciclo("## Registro do ciclo\n\n" + bloco)[1], [])
+
     def test_pr_aberto_nao_fecha_entrega_e_gate_usa_mapa(self):
         for ok in ("2026-12-01", "2026-12-01T08:00:00-04:00", "nd"):
             self.assertFalse(PL.ler_registro_ciclo(REGISTRO_VALIDO.replace("entregue: nd", "entregue: " + ok))[1])
@@ -614,7 +639,7 @@ class AprimoramentosV2(Asserts):
         self.assertAchou(d, "registro-invalido", trecho="gate_s1")
 
         # Enum inválido
-        enum_ruim = sub(base, "veredito: sem_gate", "veredito: bloqueia_corrigido")
+        enum_ruim = sub(base, "veredito: sem_gate", "veredito: corrigido")
         enum_ruim = sub(enum_ruim, "sonda_externa: nao_se_aplica", "sonda_externa: feita_no_final")
         enum_ruim = sub(enum_ruim, "tokens: {total: nd, saida: nd}", "tokens: {total: indisponivel, saida: nd}")
         code2, d2 = rodar(enum_ruim)
@@ -628,6 +653,29 @@ class AprimoramentosV2(Asserts):
         code3, d3 = rodar(mal)
         self.assertEqual(code3, 1)
         self.assertAchou(d3, "registro-invalido", trecho="YAML malformado")
+
+    def test_5_parecer_da_revisao_externa_tem_de_continuar_existindo(self):
+        def plano(revisor, linha):
+            return LIMPO + "\n" + linha + "\n\n" + sub(REGISTRO_VALIDO, "revisao_externa: nao_solicitada",
+                                                     "revisao_externa: " + revisor)
+
+        with tempfile.TemporaryDirectory(dir=Path.home()) as guardado:
+            parecer = Path(guardado) / "parecer.md"
+            parecer.write_text("Veredito: BLOQUEIA", encoding="utf-8")
+            code, d = rodar(plano("modelo-x", f"**Revisão externa:** modelo X, `~30 min`, `{parecer}`"))
+            self.assertEqual(code, 0, d["achados"])
+            self.assertSem(d, "parecer-sem-copia")
+            parecer.unlink()
+            code, d = rodar(plano("modelo-x", f"**Revisão externa:** modelo X, `{parecer}` · 0 bloqueadores"))
+            self.assertEqual(code, 0, d["achados"])  # avisa, não reprova: o plano pode ser lido em outra máquina
+            self.assertAchou(d, "parecer-sem-copia", sev="aviso")
+        with tempfile.TemporaryDirectory() as temporaria:
+            parecer = Path(temporaria) / "parecer.md"
+            parecer.write_text("Veredito: PASSA", encoding="utf-8")
+            _, d = rodar(plano("modelo-x", f"**Revisão externa:** modelo X, [parecer]({parecer})"))
+            self.assertAchou(d, "parecer-sem-copia", sev="aviso")
+        _, d = rodar(plano("nao_solicitada", "**Revisão externa:** não solicitada"))
+        self.assertSem(d, "parecer-sem-copia")
 
     # ---- 6. Severidades endurecidas + compartilhado_declarado() ----
     def test_6_todo_fora_de_codigo_e_erro_mas_dentro_de_codigo_passa(self):

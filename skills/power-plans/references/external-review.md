@@ -4,11 +4,25 @@ Uma segunda opinião, de outro agente ou outro modelo, sobre a spec e o plano **
 
 Vale quando a feature é grande, quando toca dado de produção, ou quando o usuário pede. Ela é uma das duas opções da pergunta que encerra o plano (a outra é commit e push); não imponha, não a agende como tarefa do plano, e não fixe qual agente ou modelo faz o papel. O usuário decide se ela acontece e nomeia o modelo; se ele já nomeou no pedido, rode sem perguntar de novo.
 
+## Quem decide o quê
+
+| Papel | Faz | Não faz |
+| --- | --- | --- |
+| **Coordenador**, quem escreve o plano | É o engenheiro-chefe. Confere cada apontamento no código ou no dado, com as próprias mãos, e decide o que entra, de que tamanho e o que fica de fora | Não aplica porque o revisor disse. Não recusa sem prova |
+| **Revisor**, o externo ou o verificador do pré-voo | Aponta, com prova e consequência | Não decide, não edita o plano, não pede nova rodada |
+| **Usuário** | Decide produto: o que se vê, o dado gravado, o custo e o risco que aceita correr | Não recebe apontamento cru para triar |
+
+**Conferir não é filtrar.** Medido em 12/2026, em 80 revisões externas de plano: de 1.061
+bloqueadores, 7 foram recusados. Três leitores independentes releram 317 deles, um a um, e a
+maioria achou que 64 não precisavam parar o plano. O coordenador conferia se o apontamento era
+verdade e aplicava. Faltava perguntar se ele merecia entrar.
+
 ## O que entregar ao revisor
 
 Inclua o caminho absoluto de cada material. Se houver interface aprovada, entregue também o
 original exercitável, o mapa e o guia visual do projeto. Peça que o revisor abra o original,
-cite variantes e medidas verificadas e bloqueie regiões, gestos ou controles sem dono e prova.
+cite variantes e medidas verificadas e liste em Ajustes menores as regiões, gestos ou controles
+sem dono e prova. Bloqueia só se a falta impedir a execução ou mudar o que o usuário aprovou.
 
 1. A spec.
 2. O plano.
@@ -27,7 +41,10 @@ cite variantes e medidas verificadas e bloqueie regiões, gestos ou controles se
    ter: sem acesso ao banco ele marca como hipótese o que você mede numa query. Resolver essas
    hipóteses depois é seu, não dele.
 
-Mais o mandato, abaixo, e o caminho onde ele deve escrever o relatório, **fora do repositório**.
+Mais o mandato, abaixo, e o caminho onde ele deve escrever o relatório: **fora do repositório e em
+pasta persistente**, nunca a temporária da sessão. O parecer inteiro fica guardado e o §0.1 cita o
+caminho. Medido em 12/2026: 175 de 492 bloqueadores não puderam ser auditados porque o parecer
+tinha sido apagado.
 
 Ordene as perguntas por importância e termine sempre com esta, que rende mais que as
 específicas: *"o que está faltando aqui que eu não teria como notar, porque fui eu que
@@ -43,32 +60,42 @@ Escreva no briefing, com estas palavras:
 - Não aplicar migration, não deployar função, não rodar SQL de escrita.
 - Consulta ao banco: apenas leitura.
 - Pode escrever exatamente um arquivo: o relatório, no caminho indicado, fora do repositório.
+- Você aponta, com prova e consequência. Quem decide o que entra no plano é o coordenador.
 
 Diga também **quais caminhos de acesso ao banco existem** (MCP, CLI, credenciais e onde elas estão), sem colar valor de credencial. Um revisor que não sabe que pode consultar o banco vai devolver hipótese onde você queria evidência.
 
 ## Formato do relatório
 
-Peça exatamente isto:
+Peça exatamente isto, com um identificador por item (`B1`, `A1`, `R1`):
 
 ```
 Veredito: PASSA | BLOQUEIA
-Bloqueadores  — impedem executar como está, com arquivo:linha ou query que prova,
+Bloqueadores  — só o que, seguindo o plano como está,
+                (a) atinge usuário, dado, dinheiro ou produção no uso esperado ao entrar no ar,
+                    ou abre acesso a quem não devia ter;
+                (b) trava a execução ou obriga mais de um dono a refazer trabalho; ou
+                (c) deixa decisão de produto em aberto.
+                Cada um com a prova (arquivo:linha ou query), a consequência em uma frase
                 e o custo da correção: documental | decisão do usuário | redesenho
+Ajustes menores — verdadeiro, mas um dono resolve sozinho ao abrir o arquivo, ou é só redação,
+                contagem ou referência. Uma linha cada. Sozinhos não geram BLOQUEIA
 Regressões prováveis — POR TAREFA: o que pode quebrar em produção para o usuário final ou
                 para quem opera o sistema, com o consumidor/emissor esquecido e a prova
-Riscos        — não impedem, mas custam se ignorados
+Riscos        — não impedem, mas custam se ignorados. Dano que só ocorre em sequência rara
+                (queda no meio, dois aparelhos ao mesmo tempo) é risco: diga a sequência e a
+                menor proteção que basta. Dinheiro, vazamento e perda de dado sem volta
+                continuam bloqueadores, salvo valor irrisório com a conta escrita
 Sugestões     — melhorias opcionais
 Verificado e correto — o que conferiu e achou certo
 Hipóteses     — o que não conseguiu verificar e por quê
 ```
 
-Exija prova em cada bloqueador. Bloqueador sem `arquivo:linha` nem resultado de query é opinião.
+Exija prova e consequência em cada bloqueador. Sem `arquivo:linha` nem resultado de query é
+opinião. Sem consequência é ajuste menor.
 
-Exija também o custo. Um caminho de arquivo errado e uma decisão de produto em aberto cumprem a
-mesma barra de "impede executar como está" e custam coisas muito diferentes; sem a etiqueta,
-"BLOQUEIA" lê como "está tudo errado". Medido em 2026-09-12: quatro bloqueadores, três
-documentais e uma decisão do usuário, zero redesenho. O esqueleto estava são; a camada de fatos
-sobre dado existente e convenção do repositório, não.
+Exija também o custo: sem a etiqueta, "BLOQUEIA" lê como "está tudo errado". Medido em
+2026-09-12: quatro bloqueadores, três documentais e uma decisão do usuário, zero redesenho. O
+esqueleto estava são; a camada de fatos sobre dado existente e convenção do repositório, não.
 
 **A seção "Regressões prováveis, por tarefa" não é enfeite.** Pedida pelo usuário em
 2026-09-04 ("peça pra ele buscar possíveis regressões também"), ela produziu os três
@@ -100,15 +127,21 @@ Se algo divergir, diga isso ao usuário com o diff, sem suavizar.
 
 **Verifique de novo ao terminar de aplicar o relatório.** Uma checagem feita no instante do `worker_done` não cobre o que o agente escreveu depois dela. Se aparecer arquivo modificado que não é seu, reporte, não commite, e não atribua a si.
 
-## Ao receber o relatório: não valide por deferência
+## Ao receber o relatório: você é o engenheiro-chefe
 
-Este é o passo que mais gera valor, e o mais fácil de pular.
+Este é o passo que mais gera valor, e o mais fácil de pular. Nada entra por deferência.
 
-1. **Verifique cada bloqueador você mesmo.** Abra o arquivo. Rode a query. Um revisor competente ainda erra de tamanho.
+1. **Faça duas perguntas a cada bloqueador, nesta ordem.** *É verdade?* Abra o arquivo, rode a
+   query: a prova tem de ser sua. *O que acontece se ninguém mexer?* Se a resposta não cabe em (a),
+   (b) ou (c) do formato, ele vira ajuste menor ou risco, mesmo sendo verdade. Um revisor
+   competente ainda erra de tamanho.
 2. **Separe buraco real de decisão de negócio.** "O resolver descarta a segunda sessão do mesmo dia" é buraco: o código faz isso, está em `arquivo:linha`, e o plano ignorava. "Devemos suportar o terceiro idioma agora?" é decisão de negócio: não tem resposta técnica.
-3. **Redimensione com dado.** Um bloqueador que protege zero usuário hoje não é bloqueador. Traga a contagem, decida com ela, e registre o número no documento para a próxima pessoa não reabrir a discussão.
+3. **Redimensione com dado.** Um bloqueador do tipo (a) que não alcança ninguém quando a mudança entrar no ar não é bloqueador. Traga a contagem, decida com ela, e registre o número no documento para a próxima pessoa não reabrir a discussão. Caso raro entra com a menor proteção que basta, escrita na tarefa dona.
 4. **Leve as decisões de negócio ao usuário**, com resumo curto e recomendação explícita, numa rodada só. Não decida por ele, e não empurre a decisão para dentro do plano disfarçada de detalhe técnico. O que é técnico você decide sozinho, sem pedir aval.
-5. **Aplique o que sobrou** na spec e no plano, e registre onde você discordou do revisor e por quê.
+5. **Aplique o que sobrou** na spec e no plano, e registre no §0.1 o que **não** entrou inteiro
+   (recusado, virou ajuste menor, virou risco, entrou em parte), uma linha por item, com o porquê e
+   a sua prova. Tabela vazia pede uma segunda olhada: ou a revisão foi cirúrgica, ou você só aplicou.
+   Ajuste menor se conserta no texto se for uma linha; senão, fica anotado na tarefa dona.
    **Correção substitui, nunca anexa:** quando o achado contradiz um `Pronto quando`, uma camada
    de prova, um contrato ou um passo do coordenador, reescreva aquele texto no lugar. Um bloco
    "correções da revisão" embaixo do critério antigo deixa as duas versões vivas, e o worker
@@ -118,10 +151,13 @@ Este é o passo que mais gera valor, e o mais fácil de pular.
    contradizendo a correção logo acima deles; quem achou foi o advisor, e custou uma segunda
    passada no plano inteiro.
 6. **Conte por custo e registre no plano:** "N bloqueadores: n documentais, n decisão do usuário,
-   n redesenho". É esse número, não o veredito, que diz se a spec e o plano estavam sãos.
+   n redesenho, n rebaixados, n recusados". Os de mesma causa e mesma correção contam um. É esse
+   número, não o veredito, que diz se a spec e o plano estavam sãos. Rode o `plan-lint.py` de novo:
+   ele confere a soma e se o parecer continua guardado.
 7. **Commite e dê push, sem pedir aval.** Spec e plano juntos, caminhos explícitos, branch
    principal pela convenção de git do projeto, e repita a checagem read-only acima antes de
-   estagiar. Depois do push, relate o que entrou e onde, e que outra rodada só roda se o usuário
+   estagiar. Depois do push, relate ao usuário, na linguagem dele, o que mudou, os riscos aceitos e
+   o que ficou de fora com o motivo (a contagem fica no registro), e que outra rodada só roda se ele
    pedir: a revisão roda uma vez por pedido. Não despache a rodada 2 por conta própria, mesmo com veredito BLOQUEIA, e não
    escreva no plano um gate de revisão repetida que ele não pediu (regra e caso de 22/09/2026 em
    `SKILL.md`, seção *A revisão externa roda UMA vez*).

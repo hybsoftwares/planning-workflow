@@ -21,10 +21,6 @@ FR e a tabela de afirmações de carga. Por isso, antes das listas: o plano tem 
 obrigatórias preenchidas, sem célula vazia (afirmações de carga §0.1, ownership §3, traçado §3.1,
 rastreabilidade §5.1)? Célula vazia é item aberto, não detalhe.
 
-**Tamanho — o primeiro item, e é mecânico:** o plano mais a evidência que ele arquiva já passou do
-tamanho do diff que ele planeja? Então ele está planejando mais de uma família, ou arquivando
-sonda. Recorte antes de entregar (ver *Um pedido, uma família* e *Sonda não é evidência*).
-
 **Verdade — cada item vale um `ls` ou uma query:**
 
 - Todo fato do plano tem etiqueta `[MEDIDO:]`, `[LIDO:]` ou `[SUPOSTO:]`?

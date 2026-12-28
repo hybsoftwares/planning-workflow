@@ -28,7 +28,8 @@ decisão técnica o agente toma e avisa.
   parcial, completo): evidência antes de plano, um dono por arquivo, contratos congelados, grafo
   de ondas e um gate antes do passo irreversível. Antes de mostrar o plano a alguém, roda o
   **pré-voo**: um lint mecânico e um verificador de contexto limpo. Depois para e pergunta:
-  revisão externa ou commit e push.
+  revisão externa ou commit e push. Na volta da revisão, o coordenador é o engenheiro-chefe: o
+  revisor aponta com prova e consequência, o coordenador confere e decide o que entra.
 - **`orchestrating-execute`**: executa o plano. Portão de atribuição de modelo, laço de ondas com
   aceite do coordenador por tarefa, comparação de tela com a referência aprovada como trava da
   integração, um gate por plano em rodada única, advisor de rumo com registro. Usa a skill
@@ -116,9 +117,9 @@ agente está inflando ou encolhendo o processo.
 ## Medir se o processo melhora
 
 Todo plano termina com um bloco `## Registro do ciclo`
-(`skills/power-plans/references/registro-do-ciclo.md`): escala, achados do pré-voo, bloqueadores
-da revisão por custo, emendas de contrato, veredito do gate, comparação de tela, rodadas de
-correção depois da entrega. É o que permite comparar antes e depois de uma mudança nestas skills.
+(`skills/power-plans/references/registro-do-ciclo.md`): escala, achados do pré-voo, o destino de cada
+bloqueador da revisão, emendas de contrato, veredito do gate, comparação de tela. É o que permite
+comparar antes e depois de uma mudança nestas skills.
 
 ## Documentação viva
 
