@@ -150,6 +150,11 @@ Este é o passo que mais gera valor, e o mais fácil de pular. Nada entra por de
    bloqueadores incorporados como anexo deixaram 6 critérios de pronto e 4 camadas de prova
    contradizendo a correção logo acima deles; quem achou foi o advisor, e custou uma segunda
    passada no plano inteiro.
+   **Correção de redesenho ganha um leitor novo:** se algum contrato mudou, um subagente de contexto
+   limpo, com o banco vivo, confere só duas coisas antes do commit: se cada bloqueador fechou e se o
+   texto novo colide com o que ficou. Não é segunda revisão externa. Medido em 29/12/2026: 24
+   correções de redesenho, lint limpo, e o leitor achou 28 problemas, 9 altos, quase todos nos
+   contratos recém-escritos.
 6. **Conte por custo e registre no plano:** "N bloqueadores: n documentais, n decisão do usuário,
    n redesenho, n rebaixados, n recusados". Os de mesma causa e mesma correção contam um. É esse
    número, não o veredito, que diz se a spec e o plano estavam sãos. Rode o `plan-lint.py` de novo:
