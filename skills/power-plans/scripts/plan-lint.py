@@ -26,6 +26,7 @@ import runpy
 import shlex
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ERRO = "erro"
@@ -152,7 +153,7 @@ EXT_ARQUIVO_CONHECIDO = {
     ".hpp", ".env", ".xml", ".txt", ".vue", ".svelte", ".dart", ".php", ".ex",
     ".exs", ".graphql", ".gql", ".proto", ".tf", ".dockerfile", ".csv",
 }
-ESTADOS = ("a-fazer", "em-validacao", "feito")
+ESTADOS = ("a-fazer", "em-andamento", "em-validacao", "feito")
 IGNORAR = {".git", "node_modules", ".venv", "__pycache__"}
 PROJECT_LINT_TIMEOUT = 30
 
@@ -1753,7 +1754,8 @@ def check_parecer(plano, doc, pastas, rel):
             alvo = os.path.expanduser("".join(achado))
             for cand in (os.path.join(p, alvo) for p in pastas):  # caminho absoluto ignora a pasta
                 if (re.search(r"\.(?:md|txt|html)$", cand) and os.path.isfile(cand)
-                        and not re.search(r"^/(?:var/)?tmp/|/(?:cc-tmp|scratchpad)/", cand)):
+                        and not re.search(r"^/(?:var/)?tmp/|/(?:cc-tmp|scratchpad)/", cand.replace("\\", "/"))
+                        and not Path(cand).resolve().is_relative_to(Path(tempfile.gettempdir()).resolve())):
                     guardados.append(cand)
     if not guardados:
         rel.add("parecer-sem-copia", citada,

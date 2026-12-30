@@ -48,6 +48,7 @@ sozinho: releia a referência da fase em que você está antes de continuar.
 
 ## 1. Preflight
 
+- **Primeiro ato, se o projeto guarda planos em pastas por estado:** mova plano e spec para "em andamento", atualize a linha de estado e as referências, commite e envie à branch principal. Só depois leia o resto e despache.
 - **Perfil, regras e memória do projeto primeiro:** leia `CLAUDE.md` / `AGENTS.md`, **`.claude/plan-profile.md` (se existir)** e a **memória unificada do projeto** (quando disponível) antes de qualquer despacho. Em correção de defeito reproduzível em runtime, capture a **prova vermelha na base** em C0 antes de despachar workers.
 - Leia o plano inteiro: precisa ter nível por tarefa, matriz de ownership, contratos literais, grafo com passos do coordenador e `Pronto quando` copiado da spec. Faltou um → pare e volte para `power-plans`.
 - **Rode `plan-lint.py <plano> --spec <spec> --check-dirty`** (da pasta de `power-plans`): valida o perfil do projeto, acusa âncoras deslocadas e cruza `git status` do checkout contra a matriz de ownership antes do primeiro despacho.
@@ -159,7 +160,7 @@ sozinho: releia a referência da fase em que você está antes de continuar.
   curta de 7 dias; se o plano não trouxe, acrescente e diga.
 - **Portão de fecho — mover plano e spec (obrigatório):** antes de declarar o ciclo encerrado ou
   integrado, mova plano, spec e anexos (arquivo de estado, comparações) para a pasta do estado
-  real ("em validação" ou "feito", nunca deixando em "a fazer" depois de integrar), atualize a
+  real ("em validação" ou "feito", nunca deixando em "a fazer" ou "em andamento" depois de integrar), atualize a
   linha de estado e as referências no mesmo commit, e declare no relatório final de onde para onde
   foram movidos. Faltou mover, o ciclo não fechou.
 - **No fecho:** lint e testes você mesmo; commit; responder os portões de entrega do projeto;

@@ -12,7 +12,16 @@ Termine com os portões de entrega do projeto. Descubra quais são (ver abaixo) 
 
 Siga a convenção do projeto. Procure planos anteriores (`docs/plans/`, `docs/**/plans/`, `plans/`) e imite o caminho e o formato de nome que já existem. Se não houver nenhum, use `docs/plans/AAAA-MM-DD-<topico>.md` e diga ao usuário que você criou a convenção.
 
-Se o projeto guarda planos em pastas por estado (a fazer / em validação / feito), o plano novo nasce em "a fazer", ao lado da spec. Quem o move para "em validação" é o fecho de `orchestrating-execute`; para "feito", quem lê o veredito do cron de verificação. Plano só de interface pula "em validação" (seção abaixo). Plano que ainda não rodou fora de "a fazer" some da lista de trabalho.
+Se o projeto guarda planos em pastas por estado, são quatro:
+
+| Pasta | O que mora nela | Quem põe lá |
+| --- | --- | --- |
+| "a fazer" | ninguém começou | quem escreve o plano, ao lado da spec |
+| "em andamento" | execução iniciada, implementação incompleta | quem executa, como **primeiro ato**: antes do primeiro código, despacho ou worktree |
+| "em validação" | implementação completa, falta a prova | o fecho da execução |
+| "feito" | provado | quem lê o veredito do cron de verificação |
+
+A mudança para "em andamento" é um commit só de documentação na branch principal, para que as outras sessões vejam que o plano tem dono; vale com ou sem orquestração. Pasta que ainda não existe se cria. Plano só de interface pula "em validação" (seção abaixo). Plano que não rodou fora de "a fazer" some da lista de trabalho.
 
 ### Saída de "em validação": tipo, prazo e cron de verificação
 

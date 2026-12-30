@@ -850,7 +850,7 @@ class AprimoramentosV2(Asserts):
             )
             (raiz / ".claude").mkdir(parents=True)
             (raiz / ".claude" / "plan-profile.md").write_text(
-                f"---\nproject_lint: \"{sys.executable} scripts/meu-lint.py\"\n---\n",
+                f"---\nproject_lint: \"{Path(sys.executable).as_posix()} scripts/meu-lint.py\"\n---\n",
                 encoding="utf-8",
             )
             code, d = rodar(LIMPO, root=raiz)
@@ -886,7 +886,7 @@ class AprimoramentosV2(Asserts):
             antigo = PL.PROJECT_LINT_TIMEOUT
             try:
                 PL.PROJECT_LINT_TIMEOUT = 0.2
-                PL.check_project_lint(f"{sys.executable} scripts/lento.py", raiz / "plano.md", None, raiz, rel)
+                PL.check_project_lint(f"{Path(sys.executable).as_posix()} scripts/lento.py", raiz / "plano.md", None, raiz, rel)
             finally:
                 PL.PROJECT_LINT_TIMEOUT = antigo
             self.assertTrue(any(a["checagem"] == "project-lint" and "timeout" in a["mensagem"] for a in rel.achados),

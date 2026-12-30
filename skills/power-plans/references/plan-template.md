@@ -10,7 +10,7 @@ Copie a estrutura, não o conteúdo. Corte seções que a feature não usa, e di
 **Spec:** `<caminho da spec>`
 **Evidência:** `<caminho do snapshot da fase 0>` (diagnóstico) + `<fase 0.5>` (prescrição)
 **Escala escolhida:** completa | parcial | mínima — <por quê>
-**Estado:** a fazer | em validação desde AAAA-MM-DD, sai até AAAA-MM-DD (cron: <nome do cron agendado>) | feito em AAAA-MM-DD (<evidência>)
+**Estado:** a fazer | em andamento desde AAAA-MM-DD | em validação desde AAAA-MM-DD, sai até AAAA-MM-DD (cron: <nome do cron agendado>) | feito em AAAA-MM-DD (<evidência>)
 
 ## 0. Como ler este plano
 
@@ -239,6 +239,8 @@ comportamento que a spec descreveu certo e ninguém implementou.
 Só o coordenador roda estes. Nenhum worker.
 
 ### C0 — antes da onda 1
+Primeiro ato, antes de qualquer outro passo (projeto com pastas de estado): mover plano e spec de <a fazer> para <em andamento>, atualizar a linha **Estado:** e as referências ao caminho antigo, commitar e enviar à branch principal.
+
 0. <E0, só se o desenho depende de fato externo: a chamada real à API ou ao modelo de terceiro, com o resultado cru. Adiar é decisão do usuário, escrita aqui, e as tarefas que dependiam ganham `[SUPOSTO:]`>
 1. <verificar árvore limpa>
 2. <escrever os contratos congelados de §4>

@@ -278,7 +278,7 @@ class ChecagensSpecLint(Asserts):
                 "  - termo_antigo\n"
                 "ignore_paths:\n"
                 "  - externo/\n"
-                f"spec_lint: \"{sys.executable} scripts/check-spec.py\"\n"
+                f"spec_lint: \"{Path(sys.executable).as_posix()} scripts/check-spec.py\"\n"
                 "---\n",
                 encoding="utf-8",
             )
@@ -306,7 +306,7 @@ class ChecagensSpecLint(Asserts):
             antigo = SL.PROJECT_LINT_TIMEOUT
             try:
                 SL.PROJECT_LINT_TIMEOUT = 0.2
-                SL.check_spec_lint_hook(f"{sys.executable} scripts/lento.py", raiz / "spec.md", raiz, rel)
+                SL.check_spec_lint_hook(f"{Path(sys.executable).as_posix()} scripts/lento.py", raiz / "spec.md", raiz, rel)
             finally:
                 SL.PROJECT_LINT_TIMEOUT = antigo
             self.assertTrue(any(a["checagem"] == "project-lint" and "timeout" in a["mensagem"] for a in rel.achados))

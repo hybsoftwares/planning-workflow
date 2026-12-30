@@ -72,16 +72,16 @@ cron virado tarefa de backlog; o usuário teve de pedir de novo.
 2. **Portão obrigatório — mova plano e spec pelo tipo de entrega que o plano declarou** (`power-plans`, seção
    *Saída de "em validação"*), no mesmo commit da integração ou do fecho. **O ciclo não fecha sem
    este passo:** código integrado à branch principal ou entregue para validação **nunca** pode
-   deixar plano e spec parados em "a fazer" ou na raiz. Mova junto os anexos do ciclo (arquivo de
+   deixar plano e spec parados em "a fazer", em "em andamento" ou na raiz. Mova junto os anexos do ciclo (arquivo de
    estado corrente, pastas de evidência, comparações de tela) e atualize a linha `**Estado:**` para
    que pasta e conteúdo não se contradigam.
    - *Por que virou portão explícito* (medido em 11/2026): quando a entrega passa por merge, canal
      de teste e só depois produção, o coordenador encerrava a sessão logo após integrar o código e
      esquecia de mover a documentação — dez planos já integrados à branch principal acumularam na
      pasta de "a fazer" ou na raiz, misturando trabalho entregue com trabalho não iniciado.
-   Se o projeto guarda planos em pastas por estado (a fazer / em validação / feito, ou o nome que o
+   Se o projeto guarda planos em pastas por estado (a fazer / em andamento / em validação / feito, ou o nome que o
    `CLAUDE.md` / `AGENTS.md` der):
-   - **Com backend (ou fase 1 integrada aguardando validação para abrir fase 2):** de "a fazer"
+   - **Com backend (ou fase 1 integrada aguardando validação para abrir fase 2):** de "em andamento"
      para "em validação", com `sai até AAAA-MM-DD` na linha de estado, e o(s) cron(s) de
      verificação **já agendado(s)** (o do prazo e, se a mudança envia algo a pessoas reais, a
      leitura curta de 7 dias), com o nome de cada um na linha de estado, no MESMO commit do fecho
